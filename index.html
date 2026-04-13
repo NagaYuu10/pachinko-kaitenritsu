@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>回転率計算</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>回転率計算</h1>
+  <nav>
+    <button class="tab active" data-tab="calc">計算</button>
+    <button class="tab" data-tab="history">履歴</button>
+    <button class="tab" data-tab="border">ボーダー</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 計算タブ -->
+  <section id="tab-calc" class="tab-pane active">
+    <div class="result-display">
+      <div class="result-label">1k回転数</div>
+      <div id="result" class="result-value">--</div>
+      <div id="border-judge" class="border-judge"></div>
+      <div class="mode-toggle">
+        <button type="button" class="mode-btn active" data-mode="equal">等価</button>
+        <button type="button" class="mode-btn" data-mode="nonequal">非等価</button>
+      </div>
+    </div>
+
+    <form id="calc-form">
+      <div class="row">
+        <label>店舗</label>
+        <input type="text" id="shop" list="shops" placeholder="店舗名" autocomplete="off">
+        <datalist id="shops"></datalist>
+      </div>
+      <div class="row">
+        <label>機種</label>
+        <input type="text" id="machine" list="machines" placeholder="機種名" autocomplete="off">
+        <datalist id="machines"></datalist>
+      </div>
+      <div class="row two">
+        <div>
+          <label>スタート</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="start" placeholder="0"><button type="button" class="clear-btn" data-clear="start">×</button></div>
+        </div>
+        <div>
+          <label>現在</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="current" placeholder="0"><button type="button" class="clear-btn" data-clear="current">×</button></div>
+        </div>
+      </div>
+      <div class="row two">
+        <div>
+          <label>投資額(円)</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="invest" placeholder="0" step="500"><button type="button" class="clear-btn" data-clear="invest">×</button></div>
+        </div>
+        <div>
+          <label>残り玉</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="leftover" placeholder="0"><button type="button" class="clear-btn" data-clear="leftover">×</button></div>
+        </div>
+      </div>
+      <div class="row two">
+        <div>
+          <label>持ち玉</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="balls" placeholder="0"><button type="button" class="clear-btn" data-clear="balls">×</button></div>
+        </div>
+        <div>
+          <label>当たり後持ち玉</label>
+          <div class="input-wrap"><input type="number" inputmode="numeric" id="balls_after" placeholder="0"><button type="button" class="clear-btn" data-clear="balls_after">×</button></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="save-btn" class="primary">記録する</button>
+        <button type="button" id="reset-btn">クリア</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 履歴タブ -->
+  <section id="tab-history" class="tab-pane">
+    <div class="mode-toggle">
+      <button type="button" class="hist-mode-btn active" data-mode="equal">等価</button>
+      <button type="button" class="hist-mode-btn" data-mode="nonequal">非等価</button>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="filter">
+      <input type="text" id="filter-input" placeholder="店舗/機種で絞り込み">
+    </div>
+    <ul id="history-list"></ul>
+    <div class="actions">
+      <button type="button" id="export-btn">CSVエクスポート</button>
+      <button type="button" id="clear-all-btn" class="danger">全削除</button>
+    </div>
+  </section>
+
+  <!-- ボーダータブ -->
+  <section id="tab-border" class="tab-pane">
+    <p class="hint">機種ごとに「1kあたり◯回以上で勝負」のラインを設定。計算画面で自動判定されます。</p>
+    <form id="border-form">
+      <div class="row">
+        <label>機種名</label>
+        <input type="text" id="border-machine" placeholder="例: 海物語">
+      </div>
+      <div class="row two">
+        <div>
+          <label>等価ボーダー</label>
+          <input type="number" inputmode="decimal" id="border-equal" placeholder="例: 19" step="0.1">
+        </div>
+        <div>
+          <label>非等価ボーダー</label>
+          <input type="number" inputmode="decimal" id="border-nonequal" placeholder="例: 20" step="0.1">
+        </div>
+      </div>
+      <button type="button" id="border-save" class="primary">追加/更新</button>
+    </form>
+    <ul id="border-list"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
